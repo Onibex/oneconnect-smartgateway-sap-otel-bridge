@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Strict-1.0.0 OR LicenseRef-PolyForm-Free-Trial-1.0.0
+# Copyright (c) 2026 Onibex, LLC. All rights reserved.
+#
+# Part of Onibex OneConnect.
+# Source-available under PolyForm Strict 1.0.0 / PolyForm Free Trial 1.0.0.
+# Commercial licenses: contact@onibex.com - see LICENSE.md.
+#
+server:
+  port: 9124
+  servlet:
+    context-path: /sap-otel
+
+otel:
+  exporter:
+    otlp:
+      endpoint: http://otel-collector.oneconnect.svc.cluster.local:4317
+      protocol: grpc
+  service:
+    name: sap-bridge
+    environment: dev
+
+# Telemetry outputs. Each can be toggled independently.
+#  - otel:  the existing OpenTelemetry traces + logs exported to the collector
+#  - logs:  a log-shaped copy POSTed to oneconnect-logs (logs_sap table)
+telemetry:
+  otel:
+    enabled: true
+  logs:
+    # Flag to enable or disable shipping the log-shaped copy.
+    enabled: false
+    # Where the bridge transmits that copy. Override per environment.
+    endpoint: REPLACE_ME_LOGS_ENDPOINT
+    workspace-id: ${sapproperties.id}
+
+sapproperties:
+  user: ${SAPPROPERTIES_USER:}
+  password: ${SAPPROPERTIES_PASSWORD:}
+  id: uuid
+
+#loadbalancer
+# spring.cloud.discovery.enabled is the master switch: false keeps the bridge
+# standalone, true registers it in Eureka so the gateway can balance replicas
+# through lb://sap-otel-bridge. Same flag the OneConnect producer (00) uses.
+spring:
+  application:
+    name: sap-otel-bridge
+  cloud:
+    discovery:
+      enabled: false
+    # disable load balancer cache (not used, avoids default-cache warning)
+    loadbalancer:
+      cache:
+        enabled: false
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: REPLACE_ME_EUREKA_URL
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    preferIpAddress: true
+    non-secure-port: ${server.port}
+    # Set only when the registered address must differ from the detected one.
+    # ip-address: REPLACE_ME_INSTANCE_IP
+

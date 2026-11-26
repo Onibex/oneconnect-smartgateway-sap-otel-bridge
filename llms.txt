@@ -1,0 +1,26 @@
+# Onibex OneConnect — SAP OTEL Bridge
+
+> SAP OpenTelemetry bridge providing observability signals for SAP integration scenarios. Source-available under a dual PolyForm license (Strict 1.0.0 + Free Trial 1.0.0); commercial license available.
+
+Part of the Onibex OneConnect platform. Stack: Java, Spring Boot, OpenTelemetry, SAP.
+
+## Licensing
+
+- [LICENSE.md](https://github.com/onibex/oneconnect-sap-otel-bridge/blob/main/LICENSE.md): dual PolyForm Strict 1.0.0 / Free Trial 1.0.0 (source-available; not open source)
+- [COMMERCIAL-LICENSE.md](https://github.com/onibex/oneconnect-sap-otel-bridge/blob/main/COMMERCIAL-LICENSE.md): commercial license — contact@onibex.com
+- [THIRD-PARTY-NOTICES.md](https://github.com/onibex/oneconnect-sap-otel-bridge/blob/main/THIRD-PARTY-NOTICES.md): third-party dependency licenses
+
+## Documentation
+
+- [README.md](https://github.com/onibex/oneconnect-sap-otel-bridge/blob/main/README.md): overview and tech stack
+
+## Optional
+
+- Repository: https://github.com/onibex/oneconnect-sap-otel-bridge
+- OneConnect docs: https://github.com/onibex/oneconnect-docs
+- Onibex, LLC: https://onibex.com
+- PolyForm licenses: https://polyformproject.org/
+- SAP: https://www.sap.com/
+
+SAP and SAP BTP are trademarks of SAP SE.
+Onibex is an independent product and is not endorsed by or affiliated with SAP SE.

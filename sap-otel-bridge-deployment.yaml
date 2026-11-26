@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sap-otel-bridge
+  namespace: oneconnect
+  labels:
+    app: sap-otel-bridge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sap-otel-bridge
+  template:
+    metadata:
+      labels:
+        app: sap-otel-bridge
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      imagePullSecrets:
+        - name: docker-hub-credentials
+      containers:
+        - name: sap-otel-bridge
+          image: onibexenjoy/sap-otel-bridge:v1.0.0
+          ports:
+            - name: http
+              containerPort: 9124
+          env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector.oneconnect.svc.cluster.local:4317"
+            # Credenciales SAP (obligatorias): kubectl create secret generic sap-otel-bridge-credentials
+            #   --from-literal=user=<usuario> --from-literal=password=<password> -n oneconnect
+            - name: SAPPROPERTIES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: sap-otel-bridge-credentials
+                  key: user
+            - name: SAPPROPERTIES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sap-otel-bridge-credentials
+                  key: password
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+      volumes:
+        - name: tmp
+          emptyDir: {}
